@@ -1,4 +1,5 @@
 # Wombat OS
+## About
 Welcome to the Wombat-OS wiki! The Wombat OS was developed by the KISS Institute for Practical Robotics for the Wombat controller. The most recent stable version of it is v30.1.1. 
 
 ## Hardware
