@@ -1,4 +1,4 @@
-# Wombat-OS Build
+# Wombat OS Build
 Follow the instructions below to build a Wombat-OS image from scratch. Steps will be marked Host Machine or Wombat to indicate where they should be performed
 
 ## Setup Fresh Raspberry Pi Image on micro SD Card (Host Machine)
