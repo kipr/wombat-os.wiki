@@ -91,7 +91,7 @@ sudo reboot
 ```
 Wait for Raspberry Pi to reboot
 ```bash
-sudo apt-get install libboost-all-dev libudev-dev libinput-dev libts-dev libmtdev-dev libjpeg-dev libfontconfig1-dev libssl-dev libdbus-1-dev libglib2.0-dev libxkbcommon-dev libegl1-mesa-dev libgbm-dev libgles2-mesa-dev mesa-common-dev libasound2-dev libpulse-dev gstreamer1.0-omx libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev  gstreamer1.0-alsa libvpx-dev libsrtp2-dev libsnappy-dev libnss3-dev "^libxcb.*" flex bison libxslt-dev ruby gperf libbz2-dev libcups2-dev libatkmm-1.6-dev libxi6 libxcomposite1 libfreetype6-dev libicu-dev libsqlite3-dev libxslt1-dev xinput-calibrator -y
+sudo apt-get install libboost-all-dev libudev-dev libinput-dev libts-dev libmtdev-dev libjpeg-dev libfontconfig1-dev libssl-dev libdbus-1-dev libglib2.0-dev libxkbcommon-dev libegl1-mesa-dev libgbm-dev libgles2-mesa-dev mesa-common-dev libasound2-dev libpulse-dev gstreamer1.0-omx libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev  gstreamer1.0-alsa libvpx-dev libsrtp2-dev libsnappy-dev libnss3-dev "^libxcb.*" flex bison libxslt-dev ruby gperf libbz2-dev libcups2-dev libatkmm-1.6-dev libxi6 libxcomposite1 libfreetype6-dev libicu-dev libsqlite3-dev libxslt1-dev xinput-calibrator stm32flash -y
 sudo apt-get install libavcodec-dev libavformat-dev libswscale-dev libx11-dev freetds-dev libsqlite3-dev libpq-dev libiodbc2-dev firebird-dev libgst-dev libxext-dev libxcb1 libxcb1-dev libx11-xcb1 libx11-xcb-dev libxcb-keysyms1 libxcb-keysyms1-dev libxcb-image0 libxcb-image0-dev libxcb-shm0 libxcb-shm0-dev libxcb-icccm4 libxcb-icccm4-dev libxcb-sync1 libxcb-sync-dev libxcb-render-util0 libxcb-render-util0-dev libxcb-xfixes0-dev libxrender-dev libxcb-shape0-dev libxcb-randr0-dev libxcb-glx0-dev libxi-dev libdrm-dev libxcb-xinerama0 libxcb-xinerama0-dev libatspi2.0-dev libxcursor-dev libxcomposite-dev libxdamage-dev libxss-dev libxtst-dev libpci-dev libcap-dev libxrandr-dev libdirectfb-dev libaudio-dev libxkbcommon-x11-dev -y
 ```
 ### Clone Repository
@@ -103,11 +103,31 @@ git clone https://github.com/kipr/wombat-os
 sudo mkdir ~/Documents/KISS
 sudo mkdir /usr/local/qt6
 ```
+### Serial Port Configuration
+Move Stm32flash
+```bash
+sudo scp /usr/bin/stm32flash ~/wombat-os/flashFiles/stm32flash
+```
+1. Enable Serial Ports
+    * ```sudo raspi-config``` -> Interface Options -> Serial Port
+    * login shell accessible over serial? -> _**NO**_
+    * serial port hardware to be enabled? -> _**YES**_
+2. Flash Wombat Board
+    * cd wombat-os/flashFiles
+    * ```./wallaby_flash ```
+
 ### Enabling Network Manager
 1. Enable Network Manager through raspi-config
     * ```sudo raspi-config``` -> Advanced Options -> Network Config -> Network Manager
     * ```sudo reboot```
-
+### Add UI Crash Icon
+In case of a crash, add an icon to restart UI
+```bash
+cd wombat-os/configFiles
+sudo scp botuiIcon.desktop /home/kipr/.local/share/applications
+sed -i '62 r taskBarIcon.txt' ~/.config/lxpanel/LXDE-pi/panels/panel
+sudo sed -i '195i <Filename>botuiIcon.desktop</Filename>' /etc/xdg/menus/lxde-pi-applications.menu 
+```
 ## Docker Container Generation (Host Machine)
 SSH into your Wombat in one terminal
 ```bash
