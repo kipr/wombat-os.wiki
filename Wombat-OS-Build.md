@@ -44,7 +44,7 @@ sudo cp ~/wombat-os/configFiles/Makefile ~/linux/arch/arm64/boot/dts/overlays/Ma
 ```
 
 ### Copy Files to Boot and Root 
-Make sure your moun directories are actually sda and not something else
+Make sure your mount directories are actually sda and not something else
 ```bash
 lsblk
 mkdir mnt && mkdir mnt/boot && mkdir mnt/root
