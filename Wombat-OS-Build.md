@@ -75,3 +75,102 @@ Unmount boot and root then unplug micro SD card.
 sudo umount mnt/boot
 sudo umount mnt/root
 ```
+## Install Basic Packages and Configurations (Raspberry Pi 3/3B+) 
+1. Plug linux SD into pi and turn on
+2. Enter Username and Password if needed
+    * Username: `kipr`, Password: `botball`
+3. Get IP address under for `wlan0`
+    * ```ifconfig```
+4. Remote ssh into Raspberry Pi from HOST MACHINE
+    * ```ssh kipr@<RPI IP address>```
+### Requirements
+```bash
+sudo apt-get update -y && sudo apt-get full-upgrade -y
+sudo apt install xinit git
+sudo reboot
+```
+Wait for Raspberry Pi to reboot
+```bash
+sudo apt-get install libboost-all-dev libudev-dev libinput-dev libts-dev libmtdev-dev libjpeg-dev libfontconfig1-dev libssl-dev libdbus-1-dev libglib2.0-dev libxkbcommon-dev libegl1-mesa-dev libgbm-dev libgles2-mesa-dev mesa-common-dev libasound2-dev libpulse-dev gstreamer1.0-omx libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev  gstreamer1.0-alsa libvpx-dev libsrtp2-dev libsnappy-dev libnss3-dev "^libxcb.*" flex bison libxslt-dev ruby gperf libbz2-dev libcups2-dev libatkmm-1.6-dev libxi6 libxcomposite1 libfreetype6-dev libicu-dev libsqlite3-dev libxslt1-dev xinput-calibrator -y
+sudo apt-get install libavcodec-dev libavformat-dev libswscale-dev libx11-dev freetds-dev libsqlite3-dev libpq-dev libiodbc2-dev firebird-dev libgst-dev libxext-dev libxcb1 libxcb1-dev libx11-xcb1 libx11-xcb-dev libxcb-keysyms1 libxcb-keysyms1-dev libxcb-image0 libxcb-image0-dev libxcb-shm0 libxcb-shm0-dev libxcb-icccm4 libxcb-icccm4-dev libxcb-sync1 libxcb-sync-dev libxcb-render-util0 libxcb-render-util0-dev libxcb-xfixes0-dev libxrender-dev libxcb-shape0-dev libxcb-randr0-dev libxcb-glx0-dev libxi-dev libdrm-dev libxcb-xinerama0 libxcb-xinerama0-dev libatspi2.0-dev libxcursor-dev libxcomposite-dev libxdamage-dev libxss-dev libxtst-dev libpci-dev libcap-dev libxrandr-dev libdirectfb-dev libaudio-dev libxkbcommon-x11-dev -y
+```
+### Clone Repository
+```bash
+git clone https://github.com/kipr/wombat-os
+```
+### Create Directories
+```bash
+sudo mkdir ~/Documents/KISS
+sudo mkdir /usr/local/qt6
+```
+### Enabling Network Manager
+1. Enable Network Manager through raspi-config
+    * ```sudo raspi-config``` -> Advanced Options -> Network Config -> Network Manager
+    * ```sudo reboot```
+
+## Docker Container Generation (Host Machine)
+SSH into your Wombat in one terminal
+```bash
+ssh kipr@<RPI IP address>
+```
+### Clone Repository
+Clone into KIPR's cross-building repository in a separate terminal
+```bash
+git clone https://github.com/kipr/qt6pi3b
+cd qt6pi3b
+```
+### Prepare Docker Container
+Copy Raspberry Pi's sysroot to computer; Raspberry Pi's password will need to be entered 3 times
+```bash
+sudo ./prepareSysroot.sh kipr <RPI IP address> 
+```
+Generate docker image; this takes a long time and depending on your machine you may want to set a higher PARALLELIZATION
+```bash
+sudo docker build --tag qtpi/qtpi:1.0 .
+```
+Run docker container
+```bash
+sudo docker run -it qtpi/qtpi:1.0    
+```
+## Library Installation
+Copy Qt6 files to Raspberry Pi
+```bash
+~/copyQtToRPi.sh kipr <RPI IP address> 
+```
+### Libkar Install (Docker Container)
+Clone into Libkar's repository and install library
+```bash
+git clone https://github.com/kipr/libkar --branch erinQt6Upgrade
+cd libkar
+mkdir build && cd build
+/home/qtpi/qt-raspi/bin/qt-cmake ..
+make -j8
+sudo make install
+cd ../..
+
+### Pcompiler Install (Docker Container)
+Clone into Pcompiler's repository and install library
+```bash
+git clone https://github.com/kipr/pcompiler --branch erinQt6Upgrade  
+cd pcompiler
+mkdir build && cd build
+/home/qtpi/qt-raspi/bin/qt-cmake -Ddocker_cross=ON .. 
+make -j8
+sudo make install
+cd ..
+sudo cp lib/libpcompiler.so /usr/lib
+cd ..
+```
+### Libwallaby Install (Docker Container)
+Clone into Libwallaby's repository and install library
+```bash
+git clone https://github.com/kipr/libwallaby --branch refactor
+sudo apt-get update
+sudo apt-get install libzbar-dev libopencv-dev libjpeg-dev python-dev doxygen swig yasm -y 
+cd libwallaby
+/home/qtpi/qt-raspi/bin/qt-cmake -Bbuild -DCMAKE_TOOLCHAIN_FILE=$(pwd)/toolchain/aarch64-linux-gnu.cmake -DCMAKE_C_COMPILER=/usr/bin/aarch64-linux-gnu-gcc-9 -DCMAKE_CXX_COMPILER=/usr/bin/aarch64-linux-gnu-g++-9 -DCMAKE_SYSROOT=/home/qtpi/rpi-sysroot .
+cd build
+make -j8
+sudo make install
+cd ../..
+```
