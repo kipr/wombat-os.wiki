@@ -147,6 +147,7 @@ mkdir build && cd build
 make -j8
 sudo make install
 cd ../..
+```
 
 ### Pcompiler Install (Docker Container)
 Clone into Pcompiler's repository and install library
