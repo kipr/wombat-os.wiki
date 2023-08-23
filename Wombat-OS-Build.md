@@ -75,8 +75,8 @@ Unmount boot and root then unplug micro SD card.
 sudo umount mnt/boot
 sudo umount mnt/root
 ```
-## Install Basic Packages and Configurations (Raspberry Pi 3/3B+) 
-1. Plug linux SD into pi and turn on
+## Install Basic Packages and Configurations (Wombat) 
+1. Plug linux SD into the Raspberry Pi and turn on
 2. Enter Username and Password if needed
     * Username: `kipr`, Password: `botball`
 3. Get IP address under for `wlan0`
@@ -132,7 +132,7 @@ Run docker container
 ```bash
 sudo docker run -it qtpi/qtpi:1.0    
 ```
-## Library Installation
+## Library Installation (Docker Container)
 Copy Qt6 files to Raspberry Pi
 ```bash
 ~/copyQtToRPi.sh kipr <RPI IP address> 
@@ -205,4 +205,21 @@ sudo dpkg -i libkar-0.1.1-Linux.deb
 sudo dpkg -i pcompiler-0.1.1-Linux.deb
 sudo dpkg -i kipr-1.0.0-Linux.deb
 sudo dpkg -i botui-0.1.1-Linux.deb
+```
+## Run Botui (Wombat)
+You can run Botui through the Wombat's terminal 
+```bash
+/usr/local/bin/botui
+```
+If you get something similiar to the following error:
+
+```botui: error while loading shared libraries: libQt6QuickWidgets.so.6: cannot open shared object file: No such file or directory```
+
+You can add the following export
+```bash
+export LD_LIBRARY_PATH=/usr/local/qt6/lib:/usr/local/lib
+```
+Then run
+```bash
+/usr/local/bin/botui
 ```
