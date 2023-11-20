@@ -239,6 +239,28 @@ sudo chmod 777 /var/local/KIPR\ Software\ Suite
 gulp
 ```
 Running `gulp` sets up the IDE server, you can hit `Ctrl + c` to terminate process
+## Autoboot IDE (Wombat)
+```bash
+sudo chmod 777 /etc/ld.so.conf
+sudo echo '/usr/local/qt6/lib' >> /etc/ld.so.conf
+sudo ldconfig
+cd wombat-os/configFiles
+sudo chmod +x wombat_launcher.sh
+sudo chmod +x firstTimeScreen.sh
+sudo chmod +x screen_settings/find.sh
+sudo cp wombat_launcher.sh /home/kipr
+sudo cp botui.desktop /etc/xdg/autostart/
+sudo cp screen_settings/Default/99-calibration.conf /etc/X11/xorg.conf.d
+```
+## Calibration Setup (Wombat)
+```bash
+sudo apt-get update
+sudo apt-get install xserver-xorg-input-evdev
+sudo cp -rf /usr/share/X11/xorg.conf.d/10-evdev.conf /usr/share/X11/xorg.conf.d/45-evdev.conf
+sudo cp wombat-os/configFiles/screen_settings/Default/99-calibration.conf /etc/X11/xorg.conf.d/99-calibration.conf
+sudo chmod +x wombat-os/configFiles/screen_settings/find.sh
+sudo reboot
+```
 ## Run Botui (Wombat)
 You can run Botui through the Wombat's terminal 
 ```bash
