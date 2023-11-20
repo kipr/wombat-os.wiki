@@ -226,6 +226,19 @@ sudo dpkg -i pcompiler-0.1.1-Linux.deb
 sudo dpkg -i kipr-1.0.0-Linux.deb
 sudo dpkg -i botui-0.1.1-Linux.deb
 ```
+## Harrogate IDE (Wombat)
+```bash
+git clone https://github.com/kipr/harrogate --branch version27
+sudo apt-get install npm gulp -y
+cd harrogate
+npm install browserfy
+npm install
+sudo npm install -g gulp@4 gulp-cli
+sudo mkdir /var/local/KIPR\ Software\ Suite
+sudo chmod 777 /var/local/KIPR\ Software\ Suite
+gulp
+```
+Running `gulp` sets up the IDE server, you can hit `Ctrl + c` to terminate process
 ## Run Botui (Wombat)
 You can run Botui through the Wombat's terminal 
 ```bash
