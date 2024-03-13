@@ -128,7 +128,7 @@ sudo scp botuiIcon.desktop /home/kipr/.local/share/applications
 sed -i '62 r taskBarIcon.txt' ~/.config/lxpanel/LXDE-pi/panels/panel
 sudo sed -i '195i <Filename>botuiIcon.desktop</Filename>' /etc/xdg/menus/lxde-pi-applications.menu 
 ```
-## Docker Container Generation (Host Machine)
+## Docker Container Generation - qt6pi3b (Host Machine)
 SSH into your Wombat in one terminal
 ```bash
 ssh kipr@<RPI IP address>
@@ -186,9 +186,29 @@ cd ..
 Clone into arm64 Docker repository
 ```bash
 git clone https://github.com/kipr/arm64_docker
+cd arm64_docker
+sudo docker run --rm --privileged multiarch/qemu-user-static --reset -p yes
+sudo python3 build.py --dockerfile Dockerfile.aarch64 --tag local/arm64
+sudo docker run -it --rm local/arm64
+apt-get update
+apt-get install build-essential openssh-client libzbar-dev libssl-dev
 ```
-
-
+Clone into KIPR's Create 3 repository inside arm64_docker container
+```bash
+git clone -c http.sslVerify=false https://github.com/kipr/create3.git
+cd create3
+cmake -Bbuild -Dserver=OFF
+cd build
+make -j16
+cmake --install . --prefix prefix
+cpack
+scp create3-0.1.0-Linux.deb kipr@$WOMBAT_IP:~/create3-0.1.0-Linux.deb
+```
+Open a new terminal within arm64_docker _repository_, not container. Record qt6pi3b and arm64 container names
+```bash
+sudo docker ps -a
+sudo python3 copyCreate3.py --sourceID $ARM64_Name --destID $QTPI_Name
+```
 
 ### Libwallaby Install (Docker Container)
 Clone into Libwallaby's repository and install library
