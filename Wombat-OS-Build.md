@@ -217,7 +217,7 @@ git clone https://github.com/kipr/libwallaby --branch refactor
 sudo apt-get update
 sudo apt-get install libzbar-dev libopencv-dev libjpeg-dev python-dev doxygen swig yasm -y 
 cd libwallaby
-/home/qtpi/qt-raspi/bin/qt-cmake -Bbuild -DCMAKE_TOOLCHAIN_FILE=$(pwd)/toolchain/aarch64-linux-gnu.cmake -DCMAKE_C_COMPILER=/usr/bin/aarch64-linux-gnu-gcc-9 -DCMAKE_CXX_COMPILER=/usr/bin/aarch64-linux-gnu-g++-9 -DCMAKE_SYSROOT=/home/qtpi/rpi-sysroot .
+/home/qtpi/qt-raspi/bin/qt-cmake -Bbuild -DCMAKE_TOOLCHAIN_FILE=$(pwd)/toolchain/aarch64-linux-gnu.cmake -DCMAKE_C_COMPILER=/usr/bin/aarch64-linux-gnu-gcc-9 -DCMAKE_CXX_COMPILER=/usr/bin/aarch64-linux-gnu-g++-9 -DCMAKE_SYSROOT=/home/qtpi/rpi-sysroot -Dcreate3_build_local=OFF .
 cd build
 make -j8
 sudo make install
