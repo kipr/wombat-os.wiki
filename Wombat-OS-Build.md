@@ -4,14 +4,18 @@ Follow the instructions below to build a Wombat-OS image from scratch. Steps wil
 ## Setup Fresh Raspberry Pi Image on micro SD Card (Host Machine)
 
 1. Download latest raspberry pi imager and open `https://www.raspberrypi.com/software/`
-2. Choose operating system and storage for SD
-    * OS - RASPBERRY PI OS (64-BIT)
+2. Choose Raspberry Pi Device
+    * RASPBERRY PI 3
+3. Choose operating system and storage for SD
+    * OS - RASPBERRY PI OS (LEGACY, 64-BIT)
     * Storage - SD Card (will fit on 8 GB or larger)
-3. Under Advanced Options
+4. OS Customisation 
+    * Choose "EDIT SETTINGS"
     * Set local host to `wombat.local`
     * Enable SSH
     * Set username `kipr` and password `botball`
     * Wireless LAN: US
+    * Set local settings
 4. Write
 5. Plug into pi and give it ~5 minutes to do first boot steps
 
