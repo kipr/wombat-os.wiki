@@ -71,7 +71,7 @@ sudo echo 'tsc2007' >> mnt/root/etc/modules
 Note: Depending on your machine, you may want to up this to higher than j8 for this build
 ```bash
 KERNEL=kernel8
-make -j8 ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- Image modules dtbs
+sudo make -j8 ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- Image modules dtbs
 sudo env PATH=$PATH make -j8 ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- INSTALL_MOD_PATH=mnt/root modules_install
 sudo cp mnt/boot/$KERNEL.img mnt/boot/$KERNEL-backup.img
 sudo cp arch/arm64/boot/Image mnt/boot/$KERNEL.img
