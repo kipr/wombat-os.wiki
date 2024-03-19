@@ -56,6 +56,9 @@ sudo mount /dev/sda1 mnt/boot
 sudo mount /dev/sda2 mnt/root
 ```
 ```bash
+sudo mkdir -p mnt/root/usr/share/plymouth/themes/pix
+sudo mkdir -p mnt/root/usr/share/rpd-wallpaper
+sudo mkdir -p mnt/root/home/kipr
 sudo cp ~/wombat-os/splash.png ~/linux/mnt/root/usr/share/plymouth/themes/pix/splash.png
 sudo cp ~/wombat-os/wombat.jpg ~/linux/mnt/root/usr/share/rpd-wallpaper
 sudo scp -r ~/wombat-os/Backup ~/linux/mnt/root/home/kipr
