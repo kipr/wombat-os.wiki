@@ -9,15 +9,16 @@ Follow the instructions below to build a Wombat-OS image from scratch. Steps wil
 3. Choose operating system and storage for SD
     * OS - RASPBERRY PI OS (LEGACY, 64-BIT)
     * Storage - SD Card (will fit on 8 GB or larger)
-4. OS Customisation 
+4. Click Next
+5. OS Customisation 
     * Choose "EDIT SETTINGS"
     * Set local host to `wombat.local`
     * Enable SSH
     * Set username `kipr` and password `botball`
     * Wireless LAN: US
     * Set local settings
-4. Write
-5. Plug into pi and give it ~5 minutes to do first boot steps
+6. Write
+7. Plug into pi and give it ~5 minutes to do first boot steps
 
 ## Build Linux Kernel (Host Machine)
 Make sure to have your SD card plugged in to your host machine with a reader or other device.
