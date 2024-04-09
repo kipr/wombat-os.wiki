@@ -171,7 +171,7 @@ Copy Qt6 files to Raspberry Pi
 ### Libkar Install (Docker Container)
 Clone into Libkar's repository and install library
 ```bash
-git clone https://github.com/kipr/libkar --branch erinQt6Upgrade
+git clone https://github.com/kipr/libkar
 cd libkar
 mkdir build && cd build
 /home/qtpi/qt-raspi/bin/qt-cmake ..
@@ -183,7 +183,7 @@ cd ../..
 ### Pcompiler Install (Docker Container)
 Clone into Pcompiler's repository and install library
 ```bash
-git clone https://github.com/kipr/pcompiler --branch erinQt6Upgrade  
+git clone https://github.com/kipr/pcompiler  
 cd pcompiler
 mkdir build && cd build
 /home/qtpi/qt-raspi/bin/qt-cmake -Ddocker_cross=ON .. 
@@ -224,7 +224,7 @@ sudo python3 copyCreate3.py --sourceID $ARM64_Name --destID $QTPI_Name
 ### Libwallaby Install (Docker Container)
 Clone into Libwallaby's repository and install library
 ```bash
-git clone https://github.com/kipr/libwallaby --branch refactor
+git clone https://github.com/kipr/libwallaby
 sudo apt-get update
 sudo apt-get install libzbar-dev libopencv-dev libjpeg-dev python-dev doxygen swig yasm -y 
 cd libwallaby
@@ -237,7 +237,7 @@ cd ../..
 ### Botui Install (Docker Container)
 Clone into Botui's repository and install library
 ```bash
-git clone https://github.com/kipr/botui --branch erinQt6Upgrade  
+git clone https://github.com/kipr/botui
 cd botui
 mkdir build && cd build
 /home/qtpi/qt-raspi/bin/qt-cmake -Ddocker_cross=ON .. 
@@ -267,7 +267,7 @@ sudo dpkg -i botui-0.1.1-Linux.deb
 ```
 ## Harrogate IDE (Wombat)
 ```bash
-git clone https://github.com/kipr/harrogate --branch version27
+git clone https://github.com/kipr/harrogate
 sudo apt-get install npm gulp -y
 cd harrogate
 npm install browserfy
