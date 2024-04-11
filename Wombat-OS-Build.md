@@ -163,11 +163,13 @@ Run docker container
 ```bash
 sudo docker run -it qtpi/qtpi:1.0    
 ```
-## Library Installation (Docker Container)
 Copy Qt6 files to Raspberry Pi
 ```bash
 ~/copyQtToRPi.sh kipr <RPI IP address> 
 ```
+
+## Library Installation (Docker Container)
+
 ### Libkar Install (Docker Container)
 Clone into Libkar's repository and install library
 ```bash
