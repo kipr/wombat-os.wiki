@@ -151,6 +151,35 @@ cd qt6pi3b
 Copy Raspberry Pi's sysroot to computer; Raspberry Pi's password will need to be entered 3 times
 ```bash
 sudo ./prepareSysroot.sh kipr <RPI IP address> 
+
+### Create 3 Install (Host Machine)
+Clone into arm64 Docker repository
+```bash
+git clone https://github.com/kipr/arm64_docker
+cd arm64_docker
+sudo docker run --rm --privileged multiarch/qemu-user-static --reset -p yes
+sudo python3 build.py --dockerfile Dockerfile.aarch64 --tag local/arm64
+sudo docker run -it --rm local/arm64
+apt-get update
+apt-get install build-essential openssh-client libzbar-dev libssl-dev
+```
+Clone into KIPR's Create 3 repository inside arm64_docker container
+```bash
+git clone -c http.sslVerify=false https://github.com/kipr/create3.git
+cd create3
+cmake -Bbuild -Dserver=OFF
+cd build
+make -j16
+cmake --install . --prefix prefix
+cpack
+scp create3-0.1.0-Linux.deb kipr@$WOMBAT_IP:~/create3-0.1.0-Linux.deb
+```
+Open a new terminal within arm64_docker _repository_, not container. Record qt6pi3b and arm64 container names
+```bash
+sudo docker ps -a
+sudo python3 copyCreate3.py --sourceID $ARM64_Name --destID $QTPI_Name
+```
+
 ```
 Generate docker image; this takes a long time and depending on your machine you may want to set a higher PARALLELIZATION
 ```bash
@@ -190,33 +219,7 @@ cd ..
 sudo cp lib/libpcompiler.so /usr/lib
 cd ..
 ```
-### Create 3 Install (Host Machine)
-Clone into arm64 Docker repository
-```bash
-git clone https://github.com/kipr/arm64_docker
-cd arm64_docker
-sudo docker run --rm --privileged multiarch/qemu-user-static --reset -p yes
-sudo python3 build.py --dockerfile Dockerfile.aarch64 --tag local/arm64
-sudo docker run -it --rm local/arm64
-apt-get update
-apt-get install build-essential openssh-client libzbar-dev libssl-dev
-```
-Clone into KIPR's Create 3 repository inside arm64_docker container
-```bash
-git clone -c http.sslVerify=false https://github.com/kipr/create3.git
-cd create3
-cmake -Bbuild -Dserver=OFF
-cd build
-make -j16
-cmake --install . --prefix prefix
-cpack
-scp create3-0.1.0-Linux.deb kipr@$WOMBAT_IP:~/create3-0.1.0-Linux.deb
-```
-Open a new terminal within arm64_docker _repository_, not container. Record qt6pi3b and arm64 container names
-```bash
-sudo docker ps -a
-sudo python3 copyCreate3.py --sourceID $ARM64_Name --destID $QTPI_Name
-```
+
 
 ### Libwallaby Install (Docker Container)
 Clone into Libwallaby's repository and install library
