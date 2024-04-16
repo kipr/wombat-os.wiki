@@ -144,7 +144,7 @@ ssh kipr@<RPI IP address>
 ### Clone Repository
 Clone into KIPR's cross-building repository in a separate terminal
 ```bash
-git clone https://github.com/kipr/qt6pi3b
+git clone https://github.com/kipr/qt6pi3b -branch autoLibraryBuild
 cd qt6pi3b
 ```
 ### Prepare Docker Container
@@ -191,7 +191,7 @@ sudo docker build --tag qtpi/qtpi:1.0 .
 ```
 Run docker container
 ```bash
-sudo docker run -it qtpi/qtpi:1.0    
+sudo docker run -it -e PI_PASSWORD=botball -e WOMBAT_IP_ADDRESS=<your_raspberry_pi_IP> qtpi/qtpi:1.0    
 ```
 ## Library Installation (Docker Container)
 Copy Qt6 files to Raspberry Pi
