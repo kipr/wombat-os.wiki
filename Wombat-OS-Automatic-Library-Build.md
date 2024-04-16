@@ -144,7 +144,7 @@ ssh kipr@<RPI IP address>
 ### Clone Repository
 Clone into KIPR's cross-building repository in a separate terminal
 ```bash
-git clone https://github.com/kipr/qt6pi3b -branch autoLibraryBuild
+git clone https://github.com/kipr/qt6pi3b --branch autoLibraryBuild
 cd qt6pi3b
 ```
 ### Prepare Docker Container
@@ -198,76 +198,10 @@ Copy Qt6 files to Raspberry Pi
 ```bash
 ~/copyQtToRPi.sh kipr <RPI IP address> 
 ```
-### Libkar Install (Docker Container)
-Clone into Libkar's repository and install library
-```bash
-git clone https://github.com/kipr/libkar
-cd libkar
-mkdir build && cd build
-/home/qtpi/qt-raspi/bin/qt-cmake ..
-make -j8
-sudo make install
-cd ../..
-```
 
-### Pcompiler Install (Docker Container)
-Clone into Pcompiler's repository and install library
-```bash
-git clone https://github.com/kipr/pcompiler  
-cd pcompiler
-mkdir build && cd build
-/home/qtpi/qt-raspi/bin/qt-cmake -Ddocker_cross=ON .. 
-make -j8
-sudo make install
-cd ..
-sudo cp lib/libpcompiler.so /usr/lib
-cd ..
-```
-
-
-### Libwallaby Install (Docker Container)
-Clone into Libwallaby's repository and install library
-```bash
-git clone https://github.com/kipr/libwallaby
-sudo apt-get update
-sudo apt-get install libzbar-dev libopencv-dev libjpeg-dev python-dev doxygen swig yasm -y 
-cd libwallaby
-/home/qtpi/qt-raspi/bin/qt-cmake -Bbuild -DCMAKE_TOOLCHAIN_FILE=$(pwd)/toolchain/aarch64-linux-gnu.cmake -DCMAKE_C_COMPILER=/usr/bin/aarch64-linux-gnu-gcc-9 -DCMAKE_CXX_COMPILER=/usr/bin/aarch64-linux-gnu-g++-9 -DCMAKE_SYSROOT=/home/qtpi/rpi-sysroot -Dcreate3_build_local=OFF .
-cd build
-make -j8
-sudo make install
-cd ../..
-```
-### Botui Install (Docker Container)
-Clone into Botui's repository and install library
-```bash
-git clone https://github.com/kipr/botui
-cd botui
-mkdir build && cd build
-/home/qtpi/qt-raspi/bin/qt-cmake -Ddocker_cross=ON .. 
-make -j8
-sudo make install
-cd ../..
-```
-## Cpack Libraries and Copy (Docker Container)
-Package each library and send deb files to Raspberry Pi
-```bash
-WOMBAT_IP=<RPI IP address>
-cd libkar/build/ && sudo cpack  &&  cd ../..
-cd pcompiler/build/ && sudo cpack  &&  cd ../..
-cd libwallaby/build/ && sudo cpack  &&  cd ../..
-cd botui/build/ && sudo cpack  &&  cd ../..
-scp libkar/build/libkar-0.1.1-Linux.deb kipr@${WOMBAT_IP}:~/libkar-0.1.1-Linux.deb
-scp pcompiler/build/pcompiler-0.1.1-Linux.deb kipr@${WOMBAT_IP}:~/pcompiler-0.1.1-Linux.deb
-scp libwallaby/build/kipr-1.0.0-Linux.deb kipr@${WOMBAT_IP}:~/kipr-1.0.0-Linux.deb
-scp botui/build/botui-0.1.1-Linux.deb kipr@${WOMBAT_IP}:~/botui-0.1.1-Linux.deb
-```
 ## Unpackage and Install Deb Files (Wombat)
 ```bash
-sudo dpkg -i libkar-0.1.1-Linux.deb
-sudo dpkg -i pcompiler-0.1.1-Linux.deb
-sudo dpkg -i kipr-1.0.0-Linux.deb
-sudo dpkg -i botui-0.1.1-Linux.deb
+ls *.deb | sudo xargs dpkg -i
 ```
 ## Harrogate IDE (Wombat)
 ```bash
