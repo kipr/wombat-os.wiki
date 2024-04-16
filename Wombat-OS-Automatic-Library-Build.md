@@ -151,6 +151,7 @@ cd qt6pi3b
 Copy Raspberry Pi's sysroot to computer; Raspberry Pi's password will need to be entered 3 times
 ```bash
 sudo ./prepareSysroot.sh kipr <RPI IP address> 
+```
 
 ### Create 3 Install (Host Machine)
 Clone into arm64 Docker repository
@@ -180,7 +181,7 @@ sudo docker ps -a
 sudo python3 copyCreate3.py --sourceID $ARM64_Name --destID $QTPI_Name
 ```
 
-```
+
 Generate docker image; this takes a long time and depending on your machine you may want to set a higher PARALLELIZATION
 ```bash
 sudo docker build --tag qtpi/qtpi:1.0 .
