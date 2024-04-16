@@ -175,12 +175,15 @@ cmake --install . --prefix prefix
 cpack
 scp create3-0.1.0-Linux.deb kipr@$WOMBAT_IP:~/create3-0.1.0-Linux.deb
 ```
-Open a new terminal within arm64_docker _repository_, not container. Record qt6pi3b and arm64 container names
+Open a new terminal within arm64_docker _repository_, not container. Record arm64 container name
 ```bash
 sudo docker ps -a
-sudo python3 copyCreate3.py --sourceID $ARM64_Name --destID $QTPI_Name
 ```
-
+Move arm64_docker include and lib folders to qt6pi3b directory
+```bash
+sudo docker cp <arm64_docker name>:/create3/build/prefix/lib ~/qt6pi3b/
+sudo docker cp <arm64_docker name>:/create3/build/prefix/include ~/qt6pi3b/
+```
 
 Generate docker image; this takes a long time and depending on your machine you may want to set a higher PARALLELIZATION
 ```bash
