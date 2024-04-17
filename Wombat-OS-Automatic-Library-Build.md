@@ -132,7 +132,8 @@ sudo scp /usr/bin/stm32flash ~/wombat-os/flashFiles/stm32flash
 ### Enabling Network Manager
 1. Enable Network Manager through raspi-config
     * ```sudo raspi-config``` -> Advanced Options -> Network Config -> Network Manager
-    * ```sudo reboot```
+    * Finish
+    * Reboot now? -> _**YES**_
 ### Add UI Crash Icon
 In case of a crash, add an icon to restart UI
 ```bash
