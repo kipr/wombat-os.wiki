@@ -126,7 +126,8 @@ sudo scp /usr/bin/stm32flash ~/wombat-os/flashFiles/stm32flash
     * ```sudo raspi-config``` -> Interface Options -> Serial Port
     * login shell accessible over serial? -> _**NO**_
     * serial port hardware to be enabled? -> _**YES**_
-2. Reboot now? -> _**YES**_
+2. Finish
+3. Reboot now? -> _**YES**_
 
 ### Enabling Network Manager
 1. Enable Network Manager through raspi-config
