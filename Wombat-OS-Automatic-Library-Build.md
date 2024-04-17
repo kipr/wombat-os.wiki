@@ -201,6 +201,7 @@ The terminal will prompt your for your Wombat password. Enter here.
 
 ## Unpackage and Install Deb Files (Wombat)
 ```bash
+ssh kipr@<your_raspberry_pi_IP>
 ls *.deb | sudo xargs dpkg -i
 ```
 ## Harrogate IDE (Wombat)
