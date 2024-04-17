@@ -50,10 +50,7 @@ sudo cp ~/wombat-os/configFiles/Makefile ~/linux/arch/arm64/boot/dts/overlays/Ma
 ```
 
 ### Copy Files to Boot and Root 
-Give permissions to mnt directory
-```bash
-sudo chmod 777 mnt
-```
+
 
 Make sure your mount directories are actually sda and not something else
 ```bash
@@ -61,6 +58,10 @@ lsblk
 mkdir mnt && mkdir mnt/boot && mkdir mnt/root
 sudo mount /dev/sda1 mnt/boot
 sudo mount /dev/sda2 mnt/root
+```
+Give permissions to mnt directory
+```bash
+sudo chmod 777 mnt
 ```
 ```bash
 sudo cp ~/wombat-os/splash.png ~/linux/mnt/root/usr/share/plymouth/themes/pix/splash.png
