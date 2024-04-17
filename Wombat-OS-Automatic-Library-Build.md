@@ -142,6 +142,10 @@ sudo scp botuiIcon.desktop /home/kipr/.local/share/applications
 sed -i '62 r taskBarIcon.txt' ~/.config/lxpanel/LXDE-pi/panels/panel
 sudo sed -i '195i <Filename>botuiIcon.desktop</Filename>' /etc/xdg/menus/lxde-pi-applications.menu 
 ```
+Right click on task bar at the top -> Add/Remove Panel Items...
+Click Application Launch Bar -> Preferences
+Under Installed Applications on the right -> Other -> Double click Botui
+
 ## Docker Container Generation - qt6pi3b (Host Machine)
 SSH into your Wombat in one terminal
 ```bash
