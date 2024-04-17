@@ -15,6 +15,7 @@ Follow the instructions below to build a Wombat-OS image from scratch. Steps wil
     * Set local host to `wombat.local`
     * Enable SSH
     * Set username `kipr` and password `botball`
+    * Configure wireless LAN if desired
     * Wireless LAN: US
     * Set local settings
 6. Write
