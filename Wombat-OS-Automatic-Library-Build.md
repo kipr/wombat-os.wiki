@@ -112,6 +112,8 @@ git clone https://github.com/kipr/wombat-os
 ```bash
 sudo mkdir ~/Documents/KISS
 sudo mkdir /usr/local/qt6
+sudo chown -R kipr:kipr /usr/local/qt6
+
 ```
 ### Serial Port Configuration
 Move Stm32flash
