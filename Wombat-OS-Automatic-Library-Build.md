@@ -195,6 +195,9 @@ Run docker container
 ```bash
 sudo docker run -it -e PI_PASSWORD=botball -e WOMBAT_IP_ADDRESS=<your_raspberry_pi_IP> qtpi/qtpi:1.0    
 ```
+
+The terminal will prompt your for your Wombat password. Enter here.
+
 ## Library Installation (Docker Container)
 Copy Qt6 files to Raspberry Pi
 ```bash
