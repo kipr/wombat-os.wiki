@@ -217,7 +217,7 @@ Running `gulp` sets up the IDE server, you can hit `Ctrl + c` to terminate proce
 ### Add UI Crash Icon
 In case of a crash, add an icon to restart UI
 ```bash
-cd wombat-os/configFiles
+cd ~/wombat-os/configFiles
 sudo scp botuiIcon.desktop /home/kipr/.local/share/applications
 sed -i '62 r taskBarIcon.txt' ~/.config/lxpanel/LXDE-pi/panels/panel
 sudo sed -i '195i <Filename>botuiIcon.desktop</Filename>' /etc/xdg/menus/lxde-pi-applications.menu 
