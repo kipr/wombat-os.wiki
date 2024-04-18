@@ -233,7 +233,7 @@ Under Installed Applications on the right -> Other -> Double click Botui
 sudo chmod 777 /etc/ld.so.conf
 sudo echo '/usr/local/qt6/lib' >> /etc/ld.so.conf
 sudo ldconfig
-cd wombat-os/configFiles
+cd ~/wombat-os/configFiles
 sudo chmod +x wombat_launcher.sh
 sudo chmod +x firstTimeScreen.sh
 sudo chmod +x screen_settings/find.sh
