@@ -267,3 +267,5 @@ Then run
 ```bash
 /usr/local/bin/botui
 ```
+## IMPORTANT NOTES
+1. For Users to show under Programs, you must edit /var/local/KIPR Software Suite/users.json and change the workspace path to /home/kipr/Documents/KISS
