@@ -134,19 +134,6 @@ sudo scp /usr/bin/stm32flash ~/wombat-os/flashFiles/stm32flash
     * ```sudo raspi-config``` -> Advanced Options -> Network Config -> Network Manager
     * Finish
     * Reboot now? -> _**YES**_
-### Add UI Crash Icon
-In case of a crash, add an icon to restart UI
-```bash
-cd wombat-os/configFiles
-sudo scp botuiIcon.desktop /home/kipr/.local/share/applications
-sed -i '62 r taskBarIcon.txt' ~/.config/lxpanel/LXDE-pi/panels/panel
-sudo sed -i '195i <Filename>botuiIcon.desktop</Filename>' /etc/xdg/menus/lxde-pi-applications.menu 
-```
-Right click on task bar at the top -> Add/Remove Panel Items...
-
-Click Application Launch Bar -> Preferences
-
-Under Installed Applications on the right -> Other -> Double click Botui
 
 ## Docker Container Generation - qt6pi3b (Host Machine)
 SSH into your Wombat in one terminal
@@ -227,6 +214,20 @@ sudo chmod 777 /var/local/KIPR\ Software\ Suite
 gulp
 ```
 Running `gulp` sets up the IDE server, you can hit `Ctrl + c` to terminate process
+### Add UI Crash Icon
+In case of a crash, add an icon to restart UI
+```bash
+cd wombat-os/configFiles
+sudo scp botuiIcon.desktop /home/kipr/.local/share/applications
+sed -i '62 r taskBarIcon.txt' ~/.config/lxpanel/LXDE-pi/panels/panel
+sudo sed -i '195i <Filename>botuiIcon.desktop</Filename>' /etc/xdg/menus/lxde-pi-applications.menu 
+```
+Right click on task bar at the top -> Add/Remove Panel Items...
+
+Click Application Launch Bar -> Preferences
+
+Under Installed Applications on the right -> Other -> Double click Botui
+
 ## Autoboot IDE (Wombat)
 ```bash
 sudo chmod 777 /etc/ld.so.conf
