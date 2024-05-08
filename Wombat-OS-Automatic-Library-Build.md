@@ -26,7 +26,7 @@ Make sure to have your SD card plugged in to your host machine with a reader or 
 
 ### Requirements
 ```bash
-sudo apt install git bc bison flex libssl-dev make libc6-dev libncurses5-dev -y
+sudo apt install git bc bison flex libssl-dev make libc6-dev libncurses5-dev docker-buildx -y
 sudo apt install crossbuild-essential-arm64 -y
 ```
 ### Clone Repositories
@@ -184,9 +184,14 @@ sudo docker cp <arm64_docker name>:/create3/build/prefix/lib ~/qt6pi3b/
 sudo docker cp <arm64_docker name>:/create3/build/prefix/include ~/qt6pi3b/
 ```
 
-Generate docker image; this takes a long time and depending on your machine you may want to set a higher PARALLELIZATION
+Generate docker image in qt6pi3b directory; this takes a long time and depending on your machine you may want to set a higher PARALLELIZATION
 ```bash
+cd ~/qt6pi3b
 sudo docker build --tag qtpi/qtpi:1.0 .
+```
+If build continues to crash, reduce parallelization from 12 by modifying line 21 of `Dockerfile`:
+```Docker
+ARG PARALLELIZATION=12
 ```
 Run docker container
 ```bash
@@ -200,6 +205,10 @@ The terminal will prompt your for your Wombat password. Enter here.
 ```bash
 ssh kipr@<your_raspberry_pi_IP>
 ls *.deb | sudo xargs dpkg -i
+```
+If this terminates with error: `paste was killed by signal (Broken Pipe)`, run instead as:
+```bash
+ls *.deb | sudo xargs dpkg -i --force-overwrite
 ```
 ## Harrogate IDE (Wombat)
 ```bash
