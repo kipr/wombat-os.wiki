@@ -241,8 +241,8 @@ Clone into Botui's repository and install library
 ```bash
 git clone https://github.com/kipr/botui
 cd botui
-mkdir build && cd build
-/home/qtpi/qt-raspi/bin/qt-cmake -Ddocker_cross=ON .. 
+/home/qtpi/qt-raspi/bin/qt-cmake -Bbuild -Ddocker_cross=ON
+cd build
 make -j8
 sudo make install
 cd ../..
